@@ -322,10 +322,10 @@
           <p class="mt-2 text-sm">กรุณาเข้าสู่ระบบ Admin เพื่อเข้าถึงแบบสำรวจ</p>
         </div>
         <div id="householdSurveyAdminContent" class="hidden space-y-6">
-          <header class="rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-white p-5 shadow-sm sm:p-7">
-            <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Household &amp; Individual Health Survey</p>
-            <h3 class="mt-1 text-xl font-bold leading-relaxed text-slate-900 sm:text-2xl">แบบสำรวจข้อมูลสุขภาพครัวเรือนและรายบุคคล</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">กรอกข้อมูลครัวเรือนและสมาชิก ระบบเก็บชื่อสมาชิกเป็นรหัสอ้างอิงแทนชื่อจริง</p>
+          <header class="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-white p-5 shadow-sm sm:p-7">
+            <div><p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Household &amp; Individual Health Survey</p>
+              <h3 class="mt-1 text-xl font-bold leading-relaxed text-slate-900 sm:text-2xl">แบบสำรวจข้อมูลสุขภาพครัวเรือนและรายบุคคล</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">กรอกข้อมูลครัวเรือนและสมาชิก ระบบเก็บชื่อสมาชิกเป็นรหัสอ้างอิงแทนชื่อจริง</p></div>
           </header>
           <section id="householdSurveyVillageGate" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" aria-labelledby="householdSurveyVillageGateTitle">
             <div class="mb-5"><p class="text-xs font-semibold tracking-wide text-emerald-700">เริ่มต้นเก็บข้อมูล</p><h4 id="householdSurveyVillageGateTitle" class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">เลือกหมู่บ้านก่อนเริ่มกรอกแบบสำรวจ</h4><p class="mt-2 text-sm leading-6 text-slate-600">เลือกพื้นที่ที่รับผิดชอบ ระบบจะกำหนดหมู่ให้ครัวเรือนและสมาชิกโดยอัตโนมัติ</p></div>
@@ -371,8 +371,39 @@
               <div id="householdSurveySavedList" class="mt-4 space-y-3"><p class="text-sm text-slate-400">กำลังโหลดรายการ...</p></div>
             </section>
           </section>
+          <section id="householdConsentStep1" class="hidden mx-auto w-full max-w-2xl rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="householdConsentStep1Title">
+            <p class="text-sm font-semibold text-emerald-700">ขั้นตอนที่ 1 จาก 3</p>
+            <h4 id="householdConsentStep1Title" class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">ระบุข้อมูลบ้าน</h4>
+            <p class="mt-2 text-sm leading-6 text-slate-600">กรอกบ้านเลขที่และหมู่บ้านที่จะขอความยินยอมก่อนเริ่มแบบสำรวจ</p>
+            <form id="householdConsentHouseForm" class="mt-5 space-y-4" onsubmit="goToHouseholdConsentStep2(event)">
+              <label class="block"><span class="mb-1 block text-sm font-semibold text-slate-700">บ้านเลขที่ <span class="text-red-600">*</span></span><input id="householdConsentHouseNumber" type="text" required maxlength="40" autocomplete="off" class="w-full rounded-lg border border-slate-300 px-4 py-3 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100" placeholder="เช่น 12/3"></label>
+              <label class="block"><span class="mb-1 block text-sm font-semibold text-slate-700">หมู่ที่ <span class="text-red-600">*</span></span><select id="householdConsentVillage" required class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"><option value="">เลือกหมู่บ้าน</option></select></label>
+              <p id="householdConsentHouseMessage" class="hidden rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800" role="alert" aria-live="polite"></p>
+              <div class="flex flex-col-reverse justify-between gap-2 sm:flex-row"><button type="button" onclick="cancelHouseholdConsentFlow()" class="rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50">กลับภาพรวมหมู่บ้าน</button><button type="submit" class="rounded-lg bg-emerald-700 px-6 py-3 font-bold text-white hover:bg-emerald-800">ถัดไป</button></div>
+            </form>
+          </section>
+          <section id="householdConsentStep2" class="hidden mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-lg" aria-labelledby="householdConsentStep2Title">
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-600 px-5 py-5 text-white sm:px-8"><p class="text-sm font-semibold text-emerald-50">ขั้นตอนที่ 2 จาก 3 · บ้าน <span id="householdConsentHouseLabel"></span></p><h4 id="householdConsentStep2Title" class="mt-1 text-xl font-bold sm:text-2xl">คำชี้แจงและขอความยินยอม</h4><p class="mt-2 text-sm text-emerald-50">ผู้เก็บข้อมูล: <span id="householdConsentOperatorLabel">เจ้าหน้าที่ผู้เข้าสู่ระบบ</span></p></div>
+            <div class="space-y-5 p-5 sm:p-8">
+              <p class="text-base leading-8 text-slate-700 sm:text-lg">นักศึกษาชั้นปีที่ 4 คณะสาธารณสุขศาสตร์ มข. ร่วมกับ รพ.สต. บ้านลาน ขอเก็บข้อมูลสุขภาพครัวเรือนและรายบุคคลเพื่อวางแผนส่งเสริมสุขภาพและป้องกันโรคในชุมชน โดยคุ้มครองข้อมูลส่วนบุคคลอย่างเคร่งครัด จำกัดสิทธิ์เฉพาะเจ้าหน้าที่และผู้เก็บข้อมูลที่ได้รับมอบหมาย นำเสนอเฉพาะภาพรวมไม่ระบุตัวตน และส่งมอบข้อมูลทั้งหมดให้ รพ.สต. บ้านลาน ดูแลต่อเมื่อจบการฝึกงาน การเข้าร่วมเป็นไปโดยสมัครใจ สามารถปฏิเสธหรือถอนความยินยอมได้ทุกเมื่อโดยไม่กระทบสิทธิการรับบริการ หากมีข้อสงสัยติดต่อ รพ.สต. บ้านลาน โทร. <a class="whitespace-nowrap font-semibold text-emerald-800 underline decoration-emerald-400 underline-offset-2" href="tel:0864515528">086-451-5528</a></p>
+              <fieldset class="space-y-3"><legend class="text-base font-bold text-slate-900">โปรดสอบถามและบันทึกเจตนาของสมาชิกในครัวเรือน</legend>
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-base text-slate-800 hover:bg-emerald-50"><input class="mt-1 h-5 w-5 accent-emerald-600" type="radio" name="householdConsentDecision" value="consent" onchange="updateHouseholdConsentConfirmButton()"><span><strong>ยินยอม</strong> ให้เก็บรวบรวมข้อมูล</span></label>
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-base text-slate-800 hover:bg-slate-100"><input class="mt-1 h-5 w-5 accent-slate-600" type="radio" name="householdConsentDecision" value="refuse" onchange="updateHouseholdConsentConfirmButton()"><span><strong>ไม่ยินยอม</strong> ให้เก็บรวบรวมข้อมูล</span></label>
+              </fieldset>
+              <p id="householdConsentDecisionMessage" class="hidden rounded-lg border px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+              <div class="flex flex-col-reverse justify-between gap-2 sm:flex-row"><button type="button" onclick="backToHouseholdConsentStep1()" class="rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50">ย้อนกลับ</button><button id="householdConsentConfirmButton" type="button" onclick="submitHouseholdSpecificConsent()" disabled class="w-full cursor-not-allowed rounded-lg bg-emerald-700 px-6 py-3 font-bold text-white opacity-50 sm:w-auto">ยืนยัน</button></div>
+            </div>
+          </section>
+          <section id="householdConsentRefusalResult" class="hidden mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8" role="status" aria-live="polite">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-2xl text-emerald-700" aria-hidden="true">✓</div>
+            <p class="mt-3 text-sm font-semibold text-emerald-700">ขั้นตอนที่ 3 จาก 3</p>
+            <h4 class="mt-1 text-xl font-bold text-slate-900">บันทึกสถานะไม่ยินยอมเรียบร้อยแล้ว</h4>
+            <p id="householdConsentRefusalMessage" class="mt-2 leading-7 text-slate-600"></p>
+            <p id="householdConsentRefusalTimestamp" class="mt-2 text-sm text-slate-500"></p>
+            <button type="button" onclick="startNextHouseholdSurveyInSameVillage()" class="mt-5 w-full rounded-lg bg-emerald-700 px-5 py-3 font-bold text-white hover:bg-emerald-800 sm:w-auto">เริ่มเก็บข้อมูลบ้านหลังถัดไป</button>
+          </section>
           <div id="householdSurveyFormArea" class="hidden space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:px-5"><p id="householdSurveySelectedVillageLabel" class="font-semibold text-emerald-900" aria-live="polite">กำลังบันทึกข้อมูล: —</p><button type="button" id="changeHouseholdSurveyVillageButton" class="rounded-lg border border-emerald-300 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100">← กลับหน้าภาพรวมหมู่บ้าน</button></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:px-5"><div><span class="inline-flex rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-bold text-white">ขั้นตอนที่ 3 จาก 3 · กรอกแบบสำรวจ</span><p id="householdSurveySelectedVillageLabel" class="mt-2 font-semibold text-emerald-900" aria-live="polite">กำลังบันทึกข้อมูล: —</p></div><button type="button" id="changeHouseholdSurveyVillageButton" class="rounded-lg border border-emerald-300 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100">← กลับหน้าภาพรวมหมู่บ้าน</button></div>
           <div id="householdSurveyMessage" class="hidden rounded-xl border p-4 text-sm" role="status" aria-live="polite"></div>
           <form id="householdSurveyForm" class="space-y-6" onsubmit="saveHouseholdSurveyForm(event)">
             <section class="rounded-2xl border border-emerald-100 border-l-4 border-l-emerald-600 bg-white p-5 shadow-sm sm:p-6">
@@ -748,6 +779,8 @@
     let householdSurveyGenderChart = null;
     let householdSurveyLoadSequence = 0;
     let selectedHouseholdSurveyVillage = '';
+    let activeHouseholdConsent = null;
+    let pendingHouseholdConsent = null;
     let selectedToolsVillage = '';
     let selectedCommunityToolType = '';
     let selectedCommunityToolStatus = 'เผยแพร่';
@@ -834,6 +867,18 @@
     }
     function currentOperatorNameForMutation(){return getCurrentOperatorName()||String(adminCredentials?.username||'Admin');}
 
+    function renderHouseholdSurveyAccess(){
+      const hasAdminSession=Boolean(isAdmin&&adminCredentials);
+      document.getElementById('householdSurveyAccessDenied')?.classList.toggle('hidden',hasAdminSession);
+      document.getElementById('householdSurveyAdminContent')?.classList.toggle('hidden',!hasAdminSession);
+      if(!hasAdminSession){
+        householdSurveyLoadSequence+=1;householdSurveyRecords=[];householdSurveyOverviewData={villages:[]};selectedHouseholdSurveyVillage='';
+        activeHouseholdConsent=null;pendingHouseholdConsent=null;
+        if(householdSurveyAgeChart){householdSurveyAgeChart.destroy();householdSurveyAgeChart=null;}
+        if(householdSurveyGenderChart){householdSurveyGenderChart.destroy();householdSurveyGenderChart=null;}
+      }
+    }
+
     function updateRoleUI(){
       const adminStatus=document.getElementById('adminStatus');
       const displayUser=document.getElementById('displayUser');
@@ -852,13 +897,7 @@
       document.getElementById('nav-history')?.classList.toggle('hidden',!isAdmin);
       const surveyAdminAccess=Boolean(isAdmin&&adminCredentials);
       document.getElementById('nav-householdSurvey')?.classList.toggle('hidden',!surveyAdminAccess);
-      document.getElementById('householdSurveyAccessDenied')?.classList.toggle('hidden',surveyAdminAccess);
-      document.getElementById('householdSurveyAdminContent')?.classList.toggle('hidden',!surveyAdminAccess);
-      if(!surveyAdminAccess){
-        householdSurveyLoadSequence+=1;householdSurveyRecords=[];householdSurveyOverviewData={villages:[]};selectedHouseholdSurveyVillage='';
-        if(householdSurveyAgeChart){householdSurveyAgeChart.destroy();householdSurveyAgeChart=null;}
-        if(householdSurveyGenderChart){householdSurveyGenderChart.destroy();householdSurveyGenderChart=null;}
-      }
+      renderHouseholdSurveyAccess();
       document.getElementById('addPatientButton')?.classList.toggle('hidden',!isAdmin);
       document.getElementById('exportPatientsButton')?.classList.toggle('hidden',!isAdmin);
       document.getElementById('exportHistoryButton')?.classList.toggle('hidden',!isAdmin||!selectedHistoryPatientId);
@@ -1604,6 +1643,7 @@ function formatPatientAddress(patient){
         data.news={...data.news,mutationId:requestId,mode:data.news.mode||(newsWasExisting?'edit':'create')};
       }
       if(!navigator.onLine){
+        if(action==='recordHouseholdSurveyConsent')throw new Error('การบันทึกความยินยอมต้องเชื่อมต่ออินเทอร์เน็ต ระบบยังไม่เปิดแบบสำรวจจนกว่าจะบันทึกสำเร็จ');
         if(action==='exportCsvData')throw new Error('การส่งออก CSV ต้องเชื่อมต่ออินเทอร์เน็ต เพื่อดึงข้อมูลและบันทึกประวัติ EXPORT');
         if(action==='uploadCommunityToolAttachment')throw new Error('เก็บไฟล์ออฟไลน์แยกจากรายการไม่ได้ กรุณาบันทึกเป็นชุดจากฟอร์มเครื่องมือ');
         return enqueueGlobalOfflineMutation(action==='saveCommunityTool'?'saveCommunityToolBundle':action,action==='saveCommunityTool'?{tool:data.tool,actor:data.actor}:data,requestId);
@@ -1651,6 +1691,36 @@ function formatPatientAddress(patient){
             }catch(_){/* Retry briefly while the Drive write becomes visible. */}
           }
           throw new Error('อัปโหลดรูปไม่สำเร็จหรือยืนยันไฟล์ใน Google Drive ไม่ได้');
+        }
+        if(action==='recordHouseholdSurveyConsent'){
+          // Consent must be confirmed by the server before the household form opens.
+          // Apps Script may save the POST while the browser cannot read its response,
+          // so retry with the same session ID and verify the saved row through a read API.
+          try{
+            await fetch(GOOGLE_SHEET_URL,{
+              method:'POST',mode:'no-cors',redirect:'follow',
+              headers:{'Content-Type':'text/plain;charset=utf-8'},
+              body:JSON.stringify(body)
+            });
+          }catch(_){/* Status verification below decides whether it was recorded. */}
+          const householdConsent=data.householdConsent||{};
+          for(let attempt=0;attempt<8;attempt++){
+            await new Promise(resolve=>setTimeout(resolve,700));
+            try{
+              const check=await requestGasPayload('householdConsentStatus',{
+                sessionId:data.consentSessionId,
+                village:householdConsent.village,
+                houseNumber:householdConsent.houseNumber,
+                decision:data.decision,
+                username:credentials.username,
+                password:credentials.password
+              });
+              if(check?.ok&&check.consent?.sessionId===data.consentSessionId)return check;
+            }catch(checkError){
+              if(checkError.fromAppsScript)throw checkError;
+            }
+          }
+          throw new Error('ยังยืนยันการบันทึกความยินยอมไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง ระบบยังไม่เปิดแบบสำรวจ');
         }
         if(action==='saveCommunityTool'){
           // A cross-origin POST can commit in Apps Script while the browser blocks its response.
@@ -4447,7 +4517,7 @@ function formatPatientAddress(patient){
         });
         document.getElementById('tab-householdSurvey')?.classList.remove('hidden');
         document.getElementById('householdSurveyAccessDenied')?.classList.remove('hidden');
-        document.getElementById('householdSurveyAdminContent')?.classList.add('hidden');
+        renderHouseholdSurveyAccess();
         return;
       }
       if((tabName==='patients'||tabName==='history')&&!isAdmin){
@@ -4466,7 +4536,7 @@ function formatPatientAddress(patient){
       if(tabName==='history')renderHistoryPatientSearchResults();
       if(tabName==='tools7'&&selectedToolsVillage)loadCommunityToolsForVillage();
       if(tabName==='tools7')refreshCommunityMapsSize();
-      if(tabName==='householdSurvey')loadHouseholdSurveyRecords();
+      if(tabName==='householdSurvey'&&isAdmin&&adminCredentials)loadHouseholdSurveyRecords();
     }
 
     const SURVEY_HOUSEHOLD_SECTIONS=[
@@ -4777,11 +4847,23 @@ function formatPatientAddress(patient){
       document.getElementById('householdSurveyOverview').scrollIntoView({behavior:'smooth',block:'start'});
       return true;
     }
-    function openHouseholdSurveyForm(shouldReset=true){
+    function openHouseholdSurveyForm(shouldReset=true,householdConsent=null){
       if(!selectedHouseholdSurveyVillage)return;
+      if(shouldReset&&(!householdConsent||householdConsent.village!==selectedHouseholdSurveyVillage||!householdConsent.houseNumber||!householdConsent.sessionId)){
+        startHouseholdSurveyConsentFlow();
+        return;
+      }
       if(shouldReset)resetHouseholdSurveyForm(false);
+      if(shouldReset){
+        activeHouseholdConsent={...householdConsent};
+        document.getElementById('householdSurveyHouseNumber').value=householdConsent.houseNumber;
+        updateHouseholdSurveyIdPreview();
+      }
       document.getElementById('householdSurveyVillageGate').classList.add('hidden');
       document.getElementById('householdSurveyOverview').classList.add('hidden');
+      document.getElementById('householdConsentStep1').classList.add('hidden');
+      document.getElementById('householdConsentStep2').classList.add('hidden');
+      document.getElementById('householdConsentRefusalResult').classList.add('hidden');
       document.getElementById('householdSurveyFormArea').classList.remove('hidden');
       document.getElementById('householdSurveyForm').classList.remove('hidden');
       document.getElementById('householdSurveySaveNextActions').classList.add('hidden');
@@ -4822,7 +4904,120 @@ function formatPatientAddress(patient){
     }
     function startNextHouseholdSurveyInSameVillage(){
       if(!selectedHouseholdSurveyVillage)return;
-      openHouseholdSurveyForm(true);
+      startHouseholdSurveyConsentFlow();
+    }
+    function startHouseholdSurveyConsentFlow(){
+      if(!isAdmin||!adminCredentials){alert('กรุณาเข้าสู่ระบบ Admin ก่อนเริ่มแบบสำรวจ');return;}
+      pendingHouseholdConsent=null;activeHouseholdConsent=null;
+      resetHouseholdSurveyForm(false);
+      const villageSelect=document.getElementById('householdConsentVillage');
+      if(villageSelect){
+        const options=COMMUNITY_MAP_VILLAGES.map(village=>`<option value="${surveyEscape(village)}">${surveyEscape(village)}</option>`).join('');
+        villageSelect.innerHTML='<option value="">เลือกหมู่บ้าน</option>'+options;
+        villageSelect.value=selectedHouseholdSurveyVillage;
+      }
+      document.getElementById('householdConsentHouseNumber').value='';
+      document.getElementById('householdConsentHouseMessage').classList.add('hidden');
+      document.getElementById('householdConsentDecisionMessage').classList.add('hidden');
+      document.querySelectorAll('input[name="householdConsentDecision"]').forEach(input=>input.checked=false);
+      updateHouseholdConsentConfirmButton();
+      document.getElementById('householdSurveyOverview').classList.add('hidden');
+      document.getElementById('householdSurveyFormArea').classList.add('hidden');
+      document.getElementById('householdConsentStep2').classList.add('hidden');
+      document.getElementById('householdConsentRefusalResult').classList.add('hidden');
+      document.getElementById('householdConsentStep1').classList.remove('hidden');
+      document.getElementById('householdConsentStep1').scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('householdConsentHouseNumber').focus({preventScroll:true});
+    }
+    function goToHouseholdConsentStep2(event){
+      event.preventDefault();
+      const houseNumber=document.getElementById('householdConsentHouseNumber').value.trim();
+      const village=document.getElementById('householdConsentVillage').value;
+      const message=document.getElementById('householdConsentHouseMessage');
+      if(!houseNumber||!COMMUNITY_MAP_VILLAGES.includes(village)){message.textContent='กรุณากรอกบ้านเลขที่และเลือกหมู่บ้าน';message.classList.remove('hidden');return;}
+      const householdId=surveyBuildHouseholdId(village,houseNumber);
+      const existingRecord=householdSurveyRecords.find(record=>String(record.householdId||'').toUpperCase()===householdId.toUpperCase());
+      const pendingExistingId=pendingHouseholdConsent&&pendingHouseholdConsent.householdId===householdId?pendingHouseholdConsent.existingHouseholdId:'';
+      if(village!==selectedHouseholdSurveyVillage)selectHouseholdSurveyVillage(village);
+      pendingHouseholdConsent={houseNumber,village,householdId,existingHouseholdId:existingRecord?.householdId||pendingExistingId||''};
+      document.getElementById('householdConsentHouseLabel').textContent=`${houseNumber} · ${village}`;
+      document.getElementById('householdConsentOperatorLabel').textContent=currentOperatorNameForMutation()||'เจ้าหน้าที่ผู้เข้าสู่ระบบ';
+      document.querySelectorAll('input[name="householdConsentDecision"]').forEach(input=>input.checked=false);
+      document.getElementById('householdConsentDecisionMessage').classList.add('hidden');
+      updateHouseholdConsentConfirmButton();
+      document.getElementById('householdConsentStep1').classList.add('hidden');
+      document.getElementById('householdSurveyOverview').classList.add('hidden');
+      document.getElementById('householdConsentStep2').classList.remove('hidden');
+      document.getElementById('householdConsentStep2').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function backToHouseholdConsentStep1(){
+      document.getElementById('householdConsentStep2').classList.add('hidden');
+      document.getElementById('householdConsentStep1').classList.remove('hidden');
+      document.getElementById('householdConsentStep1').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function updateHouseholdConsentConfirmButton(){
+      const selected=document.querySelector('input[name="householdConsentDecision"]:checked');
+      const button=document.getElementById('householdConsentConfirmButton');
+      if(!button)return;
+      button.disabled=!selected||button.dataset.submitting==='true';
+      button.classList.toggle('cursor-not-allowed',button.disabled);
+      button.classList.toggle('opacity-50',button.disabled);
+    }
+    function cancelHouseholdConsentFlow(){
+      pendingHouseholdConsent=null;activeHouseholdConsent=null;
+      document.getElementById('householdConsentStep1').classList.add('hidden');
+      document.getElementById('householdConsentStep2').classList.add('hidden');
+      document.getElementById('householdConsentRefusalResult').classList.add('hidden');
+      document.getElementById('householdSurveyOverview').classList.remove('hidden');
+      document.getElementById('householdSurveyOverview').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    async function submitHouseholdSpecificConsent(){
+      const selected=document.querySelector('input[name="householdConsentDecision"]:checked');
+      if(!selected||!pendingHouseholdConsent){updateHouseholdConsentConfirmButton();return;}
+      const button=document.getElementById('householdConsentConfirmButton');
+      button.dataset.submitting='true';button.disabled=true;button.textContent='กำลังบันทึก...';
+      const decision=selected.value;
+      const sessionId=newMutationId();
+      try{
+        const result=await requestAdminMutation('recordHouseholdSurveyConsent',{
+          decision,consentSessionId:sessionId,operator:currentOperatorNameForMutation(),
+          householdConsent:{...pendingHouseholdConsent}
+        });
+        const saved=result.consent||{};
+        if(decision==='consent'){
+          const consent={...pendingHouseholdConsent,sessionId:saved.sessionId||sessionId,timestamp:saved.timestamp||''};
+          pendingHouseholdConsent=null;
+          if(consent.existingHouseholdId){
+            document.getElementById('householdConsentStep2').classList.add('hidden');
+            try{
+              const payload=await requestGasPayload('householdSurveyRecord',{householdId:consent.existingHouseholdId,...adminCredentials});
+              openHouseholdSurveyRecordForEdit(payload.record,consent);
+            }catch(error){
+              document.getElementById('householdConsentStep2').classList.remove('hidden');
+              throw error;
+            }
+            return;
+          }
+          openHouseholdSurveyForm(true,consent);
+          return;
+        }
+        const noConsentHouse={...pendingHouseholdConsent};
+        pendingHouseholdConsent=null;
+        document.getElementById('householdConsentStep2').classList.add('hidden');
+        document.getElementById('householdSurveyFormArea').classList.add('hidden');
+        document.getElementById('householdSurveyOverview').classList.add('hidden');
+        document.getElementById('householdConsentRefusalMessage').textContent=`บันทึกสถานะไม่ยินยอมสำหรับบ้านเลขที่ ${noConsentHouse.houseNumber} (${noConsentHouse.village}) เรียบร้อยแล้ว`;
+        document.getElementById('householdConsentRefusalTimestamp').textContent=saved.timestamp?`วันเวลาบันทึก ${saved.timestamp}`:'';
+        document.getElementById('householdConsentRefusalResult').classList.remove('hidden');
+        document.getElementById('householdConsentRefusalResult').scrollIntoView({behavior:'smooth',block:'start'});
+      }catch(error){
+        const message=document.getElementById('householdConsentDecisionMessage');
+        message.textContent=error.message||'บันทึกความยินยอมไม่สำเร็จ กรุณาลองอีกครั้ง';
+        message.className='rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800';
+      }finally{
+        button.dataset.submitting='false';button.textContent='ยืนยัน';
+        updateHouseholdConsentConfirmButton();
+      }
     }
     function householdSurveyVillageSummary(village){
       return (householdSurveyOverviewData?.villages||[]).find(item=>item.village===village)||{village,householdCount:0,memberCount:0,targetCount:null,ageGroups:[],genderGroups:[]};
@@ -5036,6 +5231,7 @@ function formatPatientAddress(patient){
     }
     function resetHouseholdSurveyForm(clearMessage=true){
       const villageToKeep=selectedHouseholdSurveyVillage;
+      activeHouseholdConsent=null;
       const recorderInput=document.getElementById('householdSurveyRecordedBy');
       let rememberedRecorder=recorderInput?.value||'';
       try{rememberedRecorder=localStorage.getItem('banlan_household_survey_recorder')||rememberedRecorder;}catch(_){/* Continue without browser storage. */}
@@ -5071,6 +5267,7 @@ function formatPatientAddress(patient){
       const householdId=surveyBuildHouseholdId(village,houseNumber);
       if(!COMMUNITY_MAP_VILLAGES.includes(village)||document.getElementById('householdSurveyVillage').value!==village){alert('กรุณาเลือกหมู่บ้านจากหน้าเลือกหมู่บ้านก่อน');return;}
       if(!householdId){alert('กรุณาเลือกหมู่และกรอกบ้านเลขที่');return;}
+      if(!activeHouseholdConsent||activeHouseholdConsent.village!==village||String(activeHouseholdConsent.houseNumber||'').trim().toLocaleUpperCase('th-TH')!==houseNumber.trim().toLocaleUpperCase('th-TH')||!activeHouseholdConsent.sessionId){showSurveyMessage('กรุณาบันทึกความยินยอมของบ้านหลังนี้ก่อนบันทึกแบบสำรวจ','error');return;}
       if(!editingHouseholdSurveyId&&householdSurveyRecords.some(record=>String(record.householdId||'').toUpperCase()===householdId.toUpperCase())){
         showSurveyMessage('รหัสครัวเรือนนี้มีอยู่ในระบบแล้ว กรุณาค้นหารหัสครัวเรือนเพื่อเปิดแก้ไข หรือใช้บ้านเลขที่ที่ทำให้ได้รหัสใหม่','error');
         return;
@@ -5089,7 +5286,7 @@ function formatPatientAddress(patient){
         if(point.latitude&&point.longitude&&!communityMapCoordinates(point.latitude,point.longitude)){showSurveyMessage('พิกัดของจุดสำคัญต้องอยู่ในช่วง Latitude -90 ถึง 90 และ Longitude -180 ถึง 180','error');return;}
       }
       const button=document.getElementById('saveHouseholdSurveyButton');button.disabled=true;button.textContent='กำลังบันทึก...';
-      const survey={mode:editingHouseholdSurveyId?'edit':'create',householdId,selectedVillage:village,recordedBy,household:{village,houseNumber,latitude:mapCoordinates?mapCoordinates.latitude:'',longitude:mapCoordinates?mapCoordinates.longitude:'',mapPoints:mapPoints,fields:surveyCollectFields(document.getElementById('householdSurveyHouseholdFields'),SURVEY_HOUSEHOLD_SECTIONS)},members:surveyMembers.map((member,index)=>{
+      const survey={mode:editingHouseholdSurveyId?'edit':'create',householdConsentSessionId:activeHouseholdConsent?.sessionId||'',householdId,selectedVillage:village,recordedBy,household:{village,houseNumber,latitude:mapCoordinates?mapCoordinates.latitude:'',longitude:mapCoordinates?mapCoordinates.longitude:'',mapPoints:mapPoints,fields:surveyCollectFields(document.getElementById('householdSurveyHouseholdFields'),SURVEY_HOUSEHOLD_SECTIONS)},members:surveyMembers.map((member,index)=>{
         const fields={...member.fields};
         if(fields.ncdEligible15Plus==='ใช่'){
           if(fields.bloodSugarMgDl==='')fields.bloodSugarMgDl='0';
@@ -5154,10 +5351,20 @@ function formatPatientAddress(patient){
       if(!villageRecords.length){container.innerHTML='<p class="rounded-lg bg-slate-50 p-4 text-sm text-slate-500">หมู่บ้านนี้ยังไม่มีข้อมูลแบบสำรวจที่บันทึกไว้</p>';return;}
       container.innerHTML=villageRecords.map(record=>`<article class="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-semibold text-slate-800">${surveyEscape(record.village)} · บ้านเลขที่ ${surveyEscape(record.houseNumber)}</p><p class="mt-1 font-mono text-xs text-slate-500">${surveyEscape(record.householdId)}</p><p class="mt-1 text-xs text-slate-500">สมาชิก ${Number(record.memberCount)||0} คน · บันทึกล่าสุด ${surveyEscape(record.timestamp||'-')} · ${surveyEscape(record.recordedBy||'')}</p></div><button type="button" data-survey-household-edit="${surveyEscape(record.householdId)}" class="rounded-lg border border-emerald-200 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">เปิด / แก้ไข</button></article>`).join('');
     }
-    function openHouseholdSurveyRecordForEdit(record){
+    function openHouseholdSurveyRecordForEdit(record,householdConsent=null){
       if(!record)throw new Error('ไม่พบข้อมูลครัวเรือน');
+      const hasMatchingConsent=householdConsent&&householdConsent.sessionId&&householdConsent.village===record.village&&String(householdConsent.houseNumber||'').trim().toLocaleUpperCase('th-TH')===String(record.houseNumber||'').trim().toLocaleUpperCase('th-TH');
+      if(!hasMatchingConsent){
+        if(!selectHouseholdSurveyVillage(record.village))throw new Error('หมู่บ้านของครัวเรือนนี้ไม่อยู่ในรายการมาตรฐาน');
+        startHouseholdSurveyConsentFlow();
+        document.getElementById('householdConsentHouseNumber').value=record.houseNumber||'';
+        document.getElementById('householdConsentVillage').value=record.village;
+        pendingHouseholdConsent={houseNumber:String(record.houseNumber||'').trim(),village:record.village,householdId:record.householdId,existingHouseholdId:record.householdId};
+        return;
+      }
       resetHouseholdSurveyForm(false);
       if(!selectHouseholdSurveyVillage(record.village))throw new Error('หมู่บ้านของครัวเรือนนี้ไม่อยู่ในรายการมาตรฐาน');
+      activeHouseholdConsent={...householdConsent};
       editingHouseholdSurveyId=record.householdId;
       openHouseholdSurveyForm(false);
       document.getElementById('householdSurveyHouseNumber').value=record.houseNumber;
@@ -5223,7 +5430,7 @@ function formatPatientAddress(patient){
         if(button)selectHouseholdSurveyVillage(button.dataset.surveySelectVillage);
       });
       document.getElementById('householdSurveyOverviewChangeVillage').addEventListener('click',returnToHouseholdSurveyVillageGate);
-      document.getElementById('householdSurveyOverviewNewButton').addEventListener('click',()=>openHouseholdSurveyForm(true));
+      document.getElementById('householdSurveyOverviewNewButton').addEventListener('click',startHouseholdSurveyConsentFlow);
       document.getElementById('changeHouseholdSurveyVillageButton').addEventListener('click',returnToHouseholdSurveyOverview);
       document.getElementById('householdSurveyEditTargetButton').addEventListener('click',()=>{
         const form=document.getElementById('householdSurveyTargetForm');form.classList.toggle('hidden');
